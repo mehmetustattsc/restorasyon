@@ -818,7 +818,7 @@ let achT=null;
 function checkAch(){let nw=null;ACH.forEach(a=>{const I=achInfo(a),seen=save.achSeen[a.id]|0;if(I.ready&&seen<=I.c){save.achSeen[a.id]=I.c+1;nw=a;}});
  if(nw){persist();ribbon(IC('basarimlar'),tr`Başarım: <b>${nw.n}</b> · dokun, topla`,3000,openAch);SFX.chime();}hud();}
 function openAch(){let h=tr('<h2>Başarımlar</h2>');
- const L2=ACH.map(a=>[a,achInfo(a)]).sort((x,y)=>(y[1].ready-x[1].ready)||(x[1].done-y[1].done));
+ const L2=ACH.map(a=>[a,achInfo(a)]).sort((x,y)=>(y[1].ready-x[1].ready)||(x[1].done-y[1].done)||(Math.min(1,y[1].v/y[1].m)-Math.min(1,x[1].v/x[1].m)));
  L2.forEach(([a,I])=>{const pct=I.done?100:Math.min(100,I.v/I.m*100),col=MEDAL[Math.min(I.c,MEDAL.length-1)];
   h+=`<div class="srow ach${I.done?' lockd':''}${I.ready?' rdy':''}"><span class="ti medal" style="--mc:${col}">${IC('basarimlar')}<i>${I.done?'★':I.c+1}</i></span><div class="tx"><b>${a.n}</b> <span class="own">${tr('Seviye')} ${Math.min(I.c+1,I.T)}/${I.T}</span><small>${I.done?tr('Tüm seviyeler tamamlandı!'):a.d.replace('{m}',I.m)}</small><div class="abar"><i style="width:${pct}%"></i></div><small>${I.done?'':`${Math.min(I.v,I.m)}/${I.m} · ${tr('Ödül')}: ${rewardText(I.r)}`}</small></div>${I.ready?`<button class="buy" data-a="${a.id}">${tr('Topla')}</button>`:I.done?'<span class="own">✓</span>':''}</div>`;});
  h+=tr('<button class="bt sec" id="aX">Kapat</button>');panel(h);
