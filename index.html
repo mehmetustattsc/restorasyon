@@ -261,6 +261,11 @@ img.pi{width:18px;height:18px;object-fit:contain;vertical-align:-4px}
 .mnav button{background:radial-gradient(ellipse at 50% 0%,#ffffff1c,#0000 60%),url(assets/arayuz/btn_ahsap.webp) center/auto 260% no-repeat!important}
 .mbub{border-style:solid;border-width:14px;border-image:url(assets/arayuz/cerceve.webp) 185 fill / 14px stretch;background:none!important;border-radius:0;padding:2px 6px;box-shadow:none;filter:drop-shadow(0 4px 8px #0009)}
 .mbub::before{display:none}
+.erow{display:flex;justify-content:center;gap:22px;margin:14px 0 2px}
+.eb{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:inherit;cursor:pointer}
+.eb .ic{box-sizing:border-box;width:58px;height:58px;padding:14px;background:url(assets/arayuz/yuvarlak.webp) center/100% 100% no-repeat;filter:drop-shadow(0 3px 3px #0009)}
+.eb b{font-size:12px;font-weight:800;color:#5a3714}
+.eb:active{transform:translateY(2px)}
 </style>
 </head>
 <body>
@@ -726,6 +731,7 @@ function dustOf(t){if(dustCache[t.id])return dustCache[t.id];const d=typeImage(t
 // ---------------- tools
 const TWEEZ='<svg viewBox="0 0 24 24"><path d="M9.5 2.5Q12 1 14.5 2.5L13 21.5M9.5 2.5L11 21.5" stroke="#e8d3a8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
 const IC=(k,c='ic')=>`<img class="${c}" src="assets/ikonlar/${k}.webp" alt="">`;
+const HOMEIC='<svg class="ic" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="#ffd77a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V20h4.5v-5.5h3V20H18v-9.5" fill="#ffd77a" stroke="#8a5a14" stroke-width=".8" stroke-linejoin="round"/></svg>';
 const LOCKIC=(k)=>`<span class="lkw">${IC(k)}${IC('kilit','lkb')}</span>`;
 const TOOLS=[
  {id:'cimbiz',name:tr('Cımbız'),ic:IC('cimbiz'),ik:'cimbiz',price:30,d:tr('Tepsiden seçtiğin 1 parçayı yığının en üstüne geri koyar.')},
@@ -1235,14 +1241,14 @@ function showEnd(){
  if(G.pendingHall.length){showHall(G.pendingHall.shift(),showEnd);return;}
  if(G.state==='win'&&G.cfg.mp&&!G.mpShown){G.mpShown=true;const m=G.cfg.mp;showCard(`<h2>${tr('Başyapıt onarıldı!')}</h2><div class="mpview"><img src="assets/eserler/${m.src}.webp" alt=""><i class="mpshine"></i></div><p class="mpn">${m.name}</p><p class="mpb">${m.by}</p><p style="margin:4px 0 0">${tr('Başyapıtlar Galerisi’ne eklendi.')}</p><button class="bt" id="bMp">${tr('Devam')}</button>`);SFX.rare();flashFx();$('#bMp').onclick=showEnd;return;}
  if(G.state==='win'){
-  showCard(tr`<h2>Bölüm ${G.n} tamam!</h2>${ustaBig('tebrik')}<p class="uq">“${pickLine('win')}” <small>— ${USTA[G.hi].n}</small></p><p>${G.arts.length} eser onarıldı ve müzene eklendi.</p><div class="icons" id="eic"></div><div class="reward">+${G.reward} <i class="vk"></i> Altın Sikke</div>${G.rareN||G.mult>1?tr`<p style="margin:0;font-size:13px">(${[G.rareN?tr('nadir eser bonusu +')+G.rareN*10:'',G.mult>1?(G.cfg.mp?tr('Başyapıt ×3'):tr('Usta İşi ×2')):''].filter(Boolean).join(', ')} dahil)</p>`:''}<p class="streak">🔥 ${save.streak} bölümlük seri${save.streak>=3?tr(' · sonraki bölüm hediyeli başlar'):''}</p><button class="bt" id="bNext">Sonraki bölüm</button><button class="bt sec" id="bShop2">Atölye</button><button class="bt sec" id="bMus2">Müzeyi gör</button>`);
+  showCard(tr`<h2>Bölüm ${G.n} tamam!</h2>${ustaBig('tebrik')}<p class="uq">“${pickLine('win')}” <small>— ${USTA[G.hi].n}</small></p><p>${G.arts.length} eser onarıldı ve müzene eklendi.</p><div class="icons" id="eic"></div><div class="reward">+${G.reward} <i class="vk"></i> Altın Sikke</div>${G.rareN||G.mult>1?tr`<p style="margin:0;font-size:13px">(${[G.rareN?tr('nadir eser bonusu +')+G.rareN*10:'',G.mult>1?(G.cfg.mp?tr('Başyapıt ×3'):tr('Usta İşi ×2')):''].filter(Boolean).join(', ')} dahil)</p>`:''}<p class="streak">🔥 ${save.streak} bölümlük seri${save.streak>=3?tr(' · sonraki bölüm hediyeli başlar'):''}</p><button class="bt" id="bNext">Sonraki bölüm</button>`+`<div class="erow"><button class="eb" id="bShop2">${IC('atolye')}<b>${tr('Atölye')}</b></button><button class="eb" id="bMus2">${IC('muze')}<b>${tr('Müze')}</b></button><button class="eb" id="bHome">${HOMEIC}<b>${tr('Ana sayfa')}</b></button></div>`);
   $('#bShop2').onclick=openShop;flyLeaves(G.reward);
   const box=$('#eic');G.arts.forEach(a=>box.appendChild(iconCanvas(a)));
-  $('#bNext').onclick=()=>tryStart(G.n+1);$('#bMus2').onclick=openMuseum;addHome();
+  $('#bNext').onclick=()=>tryStart(G.n+1);$('#bMus2').onclick=openMuseum;$('#bHome').onclick=goHome;
  }else{
-  showCard(tr`<h2>Hamle kalmadı!</h2>${ustaBig('endiseli')}<p class="uq">“${pickLine('lose')}”</p><p>Sıradaki eserlere göz at ve önce masadakileri bitir.</p><p>${infOn()?tr('∞ Sınırsız can aktif'):tr('Kalan can: <b>')+save.lives+'/5</b>'}</p><button class="bt" id="bRetry">Tekrar dene</button><button class="bt sec" id="bShop2">Atölye</button><button class="bt sec" id="bMus2">Müze</button>`);
+  showCard(tr`<h2>Hamle kalmadı!</h2>${ustaBig('endiseli')}<p class="uq">“${pickLine('lose')}”</p><p>Sıradaki eserlere göz at ve önce masadakileri bitir.</p><p>${infOn()?tr('∞ Sınırsız can aktif'):tr('Kalan can: <b>')+save.lives+'/5</b>'}</p><button class="bt" id="bRetry">Tekrar dene</button>`+`<div class="erow"><button class="eb" id="bShop2">${IC('atolye')}<b>${tr('Atölye')}</b></button><button class="eb" id="bMus2">${IC('muze')}<b>${tr('Müze')}</b></button><button class="eb" id="bHome">${HOMEIC}<b>${tr('Ana sayfa')}</b></button></div>`);
   $('#bShop2').onclick=openShop;
-  $('#bRetry').onclick=()=>tryStart(G.n);$('#bMus2').onclick=openMuseum;addHome();
+  $('#bRetry').onclick=()=>tryStart(G.n);$('#bMus2').onclick=openMuseum;$('#bHome').onclick=goHome;
  }
 }
 
