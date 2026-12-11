@@ -623,11 +623,11 @@ let bg=null,TRAYN=7;const TB=64;
 function layout(){
  W=window.innerWidth;H=window.innerHeight;const s=getComputedStyle($('#safe'));ST=parseFloat(s.paddingTop)||0;SB=parseFloat(s.paddingBottom)||0;
  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px';
- const top=ST+100;const benchH=Math.min(W*.52,(H-top)*.32);const U=Math.min(W*.2,benchH*.42);
+ const top=ST+100;const benchH=Math.min(W*.52,(H-top)*.32);let U=Math.min(W*.2,benchH*.42);
  L.U=U;L.bench={y:top,h:benchH};L.slots=[{x:W*.27,y:top+benchH/2-6},{x:W*.73,y:top+benchH/2-6}];
  L.gap=3;L.ts=Math.min(56,(W-24-(TRAYN-1)*L.gap)/TRAYN);const tw=TRAYN*L.ts+(TRAYN-1)*L.gap;L.trayX0=(W-tw)/2;L.trayY=top+benchH+8;L.trayH=L.ts+14;L.trayCY=L.trayY+L.trayH/2;
  const py=L.trayY+L.trayH+8;L.pile={x:10,y:py,w:W-20,h:Math.max(120,H-SB-10-py-TB)};
- L.PS=Math.min(U*.92,L.pile.h*.2);
+ U=Math.min(U,Math.max(46,L.pile.h*.25));L.U=U;L.PS=U; // same size on bench and in pile
  buildBg();
  const t=$('#toast');t.style.top=(L.pile.y+10)+'px';
 }
