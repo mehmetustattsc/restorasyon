@@ -835,7 +835,8 @@ function showPre(){const s=save.streak,fr=streakGifts(s),boss=G.cfg.boss,sel={};
  ${pw?tr`<p style="margin:8px 0 0;font-size:13px">Başlangıç gücü seç:</p><div class="chips">${pw}</div>`:''}<button class="bt" id="bBegin">Başla</button>`);
  const box=$('#pic');G.arts.forEach(a=>box.appendChild(iconCanvas(a)));
  document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const id=b.dataset.p;sel[id]=!sel[id];b.classList.toggle('on',sel[id]);});
- $('#bBegin').onclick=()=>begin(fr,sel);}
+ $('#bBegin').onclick=()=>begin(fr,sel);
+ {const c=$('#card'),b2=document.createElement('button');b2.className='bt sec';b2.id='bPreX';b2.textContent=tr('Kapat');c.appendChild(b2);b2.onclick=()=>{G.state='quit';goHome();};}}
 function begin(fr,sel){hideOv();G.free={};
  if(fr.ektepsi||sel.ektepsi){TRAYN=8;layout();if(!fr.ektepsi)spend('ektepsi');}
  if(fr.buyutec||sel.buyutec){G.mag=3.6;if(!fr.buyutec)spend('buyutec');}
@@ -1143,12 +1144,11 @@ function showStart(note){
  document.body.classList.add('inmenu');$('#tools').style.display='none';const hi=curHall();setPat(hi);
  $('#mU').style.backgroundImage=`url('${ustaSrc(hi,'mutlu')}')`;$('#mN').textContent=USTA[hi].n+' · '+HALLS[hi].name;
  $('#mnote').innerHTML=note||'';$('#bGo').textContent=tr('Oyna – Bölüm ')+save.lvl;
- let chips='';if(save.lvl>1)for(let i=1;i<=Math.min(save.lvl,30);i++)chips+=`<button class="chip" data-l="${i}">${i}</button>`;$('#mchips').innerHTML=chips;
+ $('#mchips').innerHTML='';
  $('#menu').style.display='flex';
  if(!RM&&!$('.mote')){const m=$('#menu');for(let i=0;i<16;i++){const d=document.createElement('i');d.className='mote';const z=1+Math.random()*2.5;d.style.cssText=`left:${5+Math.random()*60}%;top:${10+Math.random()*70}%;width:${z}px;height:${z}px;animation-duration:${7+Math.random()*7}s;animation-delay:${-Math.random()*10}s`;m.appendChild(d);}}
  $('#bGo').onclick=()=>tryStart(save.lvl);
- document.querySelectorAll('#mchips .chip').forEach(b=>b.onclick=()=>tryStart(+b.dataset.l));
-}
+ }
 $('#nMus').onclick=()=>{SFX.init();openMuseum();};$('#nShop').onclick=()=>{SFX.init();openShop();};$('#nAch').onclick=()=>{SFX.init();openAch();};$('#nSet').onclick=()=>{SFX.init();openSettings();};
 function openMuseum(){
  const box=$('#mgrid');box.innerHTML='';let tot=0,kinds=0,rares=0;
