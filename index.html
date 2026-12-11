@@ -957,7 +957,7 @@ function say(k,force){const now=performance.now();if(!force&&now-US.bubAt<3500)r
 function benchMoves(){let n=0;for(const p of G.pieces)if(p.state==='pile'&&!isBlocked(p)&&benchable(p))n++;return n;}
 function ustaHappy(){US.happyT=performance.now()+1500;say('done',true);}
 function ustaTick(){if(!G)return;const pile=G.pieces.some(p=>p.state==='pile');
- const free=TRAYN-G.tray.length,worried=G.state==='play'&&(free<=2||(pile&&free<=3&&benchMoves()===0));
+ const free=TRAYN-G.tray.length,busy=G.slots.some(s=>s.a>=0&&s.st!=='active'),worried=G.state==='play'&&!busy&&(free<=2||(pile&&free<=3&&benchMoves()===0));
  let e='notr';if(G.state==='win')e='tebrik';else if(performance.now()<US.happyT)e='mutlu';else if(worried||G.state==='rescue'||G.state==='lose')e='endiseli';
  setUsta(G.hi,e);
  if(G.state==='play'){if(G.tray.length>=TRAYN-2&&US.lastTray<TRAYN-2)say('tray',true);US.lastTray=G.tray.length;}}
